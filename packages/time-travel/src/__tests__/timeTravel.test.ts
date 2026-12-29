@@ -66,6 +66,33 @@ describe("add and get", () => {
 });
 
 describe("undo and redo", () => {
+	it("should undo to an undefined value", () => {
+		const tt = timeTravel<string | undefined>(undefined);
+		tt.add("x");
+		const listener = vi.fn();
+		tt.subscribe(listener);
+
+		expect(tt.undo()).toBeUndefined();
+		expect(tt.get()).toBeUndefined();
+		expect(listener).toHaveBeenCalledWith(undefined);
+		expect(tt.size).toEqual({ future: 1, past: 0 });
+		expect(tt.redo()).toBe("x");
+	});
+
+	it("should redo to an undefined value", () => {
+		const tt = timeTravel<string | undefined>("x");
+		tt.add(undefined);
+		tt.undo();
+		const listener = vi.fn();
+		tt.subscribe(listener);
+
+		expect(tt.redo()).toBeUndefined();
+		expect(tt.get()).toBeUndefined();
+		expect(listener).toHaveBeenCalledWith(undefined);
+		expect(tt.size).toEqual({ future: 0, past: 1 });
+		expect(tt.undo()).toBe("x");
+	});
+
 	it("should undo and return previous value", () => {
 		const tt = timeTravel(0);
 		tt.add(1);
