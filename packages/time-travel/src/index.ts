@@ -61,9 +61,7 @@ export function timeTravel<T>(
 			history.future.shift();
 		}
 		history.future.push(history.present);
-		const previous = history.past.pop();
-		if (previous === undefined) return undefined;
-		history.present = previous;
+		history.present = history.past.pop() as T;
 		notify();
 		return history.present;
 	}
@@ -74,9 +72,7 @@ export function timeTravel<T>(
 			history.past.shift();
 		}
 		history.past.push(history.present);
-		const next = history.future.pop();
-		if (next === undefined) return undefined;
-		history.present = next;
+		history.present = history.future.pop() as T;
 		notify();
 		return history.present;
 	}
